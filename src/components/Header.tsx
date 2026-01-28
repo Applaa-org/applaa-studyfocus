@@ -1,51 +1,50 @@
 import { Link } from "@tanstack/react-router";
-import { Brain, Timer, BookOpen, Info, Mail } from "lucide-react";
+import { Brain, Settings2, Info } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export default function Header() {
+export const Header = () => {
   return (
-    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/50 shadow-sm">
-      <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-        <Link to="/" className="flex items-center space-x-3 group">
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-            <Brain className="text-white w-6 h-6" />
+    <header className="sticky top-0 z-50 w-full border-b border-white/20 bg-white/70 backdrop-blur-xl dark:bg-slate-950/70 shadow-sm">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4">
+        <Link to="/" className="flex items-center space-x-2 group">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg transition-transform group-hover:scale-105">
+            <Brain className="h-6 w-6" />
           </div>
-          <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-700 bg-clip-text text-transparent tracking-tight">
+          <span className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
             StudyFocus
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center space-x-1">
-          <NavLink to="/" icon={<Timer className="w-4 h-4" />} label="Timer" />
-          <NavLink to="/tips" icon={<BookOpen className="w-4 h-4" />} label="Study Tips" />
-          <NavLink to="/about" icon={<Info className="w-4 h-4" />} label="About" />
-          <NavLink to="/contact" icon={<Mail className="w-4 h-4" />} label="Contact" />
+        <nav className="hidden md:flex items-center space-x-8">
+          <Link 
+            to="/" 
+            className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors"
+          >
+            Timer
+          </Link>
+          <Link 
+            to="/" 
+            className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors flex items-center gap-1"
+          >
+            <Settings2 className="w-4 h-4" />
+            Settings
+          </Link>
+          <Link 
+            to="/" 
+            className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors flex items-center gap-1"
+          >
+            <Info className="w-4 h-4" />
+            About
+          </Link>
         </nav>
 
-        <div className="md:hidden">
-          {/* Mobile menu could go here, but keeping it simple for now */}
-          <div className="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center">
-            <div className="w-4 h-0.5 bg-slate-600 mb-1"></div>
-            <div className="w-4 h-0.5 bg-slate-600"></div>
-          </div>
+        <div className="flex items-center space-x-4">
+          <div className="h-8 w-[1px] bg-slate-200 hidden md:block" />
+          <span className="text-xs font-medium text-slate-400 uppercase tracking-wider hidden sm:block">
+            Stay Focused
+          </span>
         </div>
       </div>
     </header>
   );
-}
-
-function NavLink({ to, icon, label }: { to: string; icon: React.ReactNode; label: string }) {
-  return (
-    <Link
-      to={to}
-      className={cn(
-        "flex items-center space-x-2 px-4 py-2 rounded-full text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 font-medium",
-        "active:scale-95"
-      )}
-      activeProps={{ className: "text-blue-600 bg-blue-50/50" }}
-    >
-      {icon}
-      <span>{label}</span>
-    </Link>
-  );
-}
+};

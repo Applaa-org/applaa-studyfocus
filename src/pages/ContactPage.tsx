@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+import { Header } from "@/components/Header";
 import { MadeWithApplaa } from "@/components/made-with-applaa";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

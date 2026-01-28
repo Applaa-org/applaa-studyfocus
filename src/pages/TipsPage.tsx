@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+import { Header } from "@/components/Header";
 import { studyTips } from "@/data/study-tips";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Brain, Timer, Layout, Droplets, Smartphone, Repeat } from "lucide-react";
